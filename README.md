@@ -60,6 +60,16 @@ Search for dragonflies on google.
 s -p google dragonflies
 ```
 
+Open Context.dev's plain-text search results in your browser.
+
+```zsh
+s -p contextdev "Go HTTP clients"
+```
+
+This sends the query to Context.dev. The browser shortcut is for interactive
+trials without an API key, not automated or production use. Add `-o` to print
+the URL without opening it.
+
 Search for a wifi router on amazon
 
 ```zsh
@@ -301,6 +311,7 @@ Custom providers require a few things:
 - caniuse
 - cnn
 - codepen
+- contextdev
 - coursera
 - cplusplus
 - crates
