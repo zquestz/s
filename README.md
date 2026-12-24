@@ -371,11 +371,12 @@ Custom providers require a few things:
 - overstock
 - packagist
 - perplexity
-- protondb
 - phandroid
 - php
 - pinterest
 - postgresql
+- priceinfo
+- protondb
 - pydoc
 - pypi
 - python
