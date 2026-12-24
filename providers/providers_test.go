@@ -222,3 +222,32 @@ func TestDisplayTagsJSONVerbose(t *testing.T) {
 		t.Errorf("DisplayTagsJSON(true) = %q, want %q", out, expected)
 	}
 }
+
+// TestSystemLocale checks the locale read from the LANG env var.
+func TestSystemLocale(t *testing.T) {
+	cases := []struct {
+		lang     string
+		expected string
+		region   string
+	}{
+		{"", "", "US"},
+		{"de_DE", "de_DE", "DE"},
+		{"de_DE.UTF-8", "de_DE", "DE"},
+		{"de_DE@euro", "de_DE", "DE"},
+		{"de_DE.ISO-8859-15@euro", "de_DE", "DE"},
+		{"ca_ES@valencia", "ca_ES", "ES"},
+	}
+
+	for _, tc := range cases {
+		t.Setenv("LANG", tc.lang)
+
+		got := SystemLocale()
+		if got != tc.expected {
+			t.Errorf("SystemLocale() with LANG=%q = %q, want %q", tc.lang, got, tc.expected)
+		}
+
+		if region := Region(got); region != tc.region {
+			t.Errorf("Region with LANG=%q = %q, want %q", tc.lang, region, tc.region)
+		}
+	}
+}

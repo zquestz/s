@@ -378,14 +378,16 @@ func Language(locale string) string {
 	return base.String()
 }
 
-// SystemLocale returns the locale from the LANG env var.
+// SystemLocale returns the locale from the LANG env var, which has the form
+// language[_territory][.codeset][@modifier], without codeset and modifier.
 func SystemLocale() string {
 	lang := os.Getenv("LANG")
 	if lang == "" {
 		return ""
 	}
 
-	locale, _, _ := strings.Cut(lang, ".")
+	locale, _, _ := strings.Cut(lang, "@")
+	locale, _, _ = strings.Cut(locale, ".")
 
 	return locale
 }
