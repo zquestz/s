@@ -16,7 +16,7 @@ type Provider struct{}
 
 // BuildURI generates a search URL for ARD MEDIATHEK.
 func (p *Provider) BuildURI(q string, locale string) string {
-	return fmt.Sprintf("https://www.ardmediathek.de/suche/%s/", url.QueryEscape(q))
+	return fmt.Sprintf("https://www.ardmediathek.de/suche/%s/", url.PathEscape(q))
 }
 
 // Tags returns the tags relevant to this provider.

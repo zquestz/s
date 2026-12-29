@@ -9,21 +9,21 @@ Usage:
   s <query> [flags]
 
 Flags:
-  -b, --binary string       binary to launch search URI
-  -c, --cert string         path to cert.pem for TLS
-      --completion string   completion script for bash, zsh, fish or powershell
-  -h, --help                help for s
-  -j, --json                json output for --list-providers and --list-tags
-  -k, --key string          path to key.pem for TLS
-  -l, --list-providers      list supported providers
-      --list-tags           list available tags
-  -o, --output              output only mode
-      --port int            server port (default 8080)
-  -p, --provider string     search provider (default "brave")
-  -s, --server              launch web server
-  -t, --tag string          search tag
-  -v, --verbose             verbose mode
-      --version             display version
+  -b, --binary string                 binary to launch search URI
+  -c, --cert string                   path to cert.pem for TLS
+      --completion string             completion script for bash, zsh, fish or powershell
+  -h, --help[=true|false]             help for s
+  -j, --json[=true|false]             json output for --list-providers and --list-tags
+  -k, --key string                    path to key.pem for TLS
+  -l, --list-providers[=true|false]   list supported providers
+      --list-tags[=true|false]        list available tags
+  -o, --output[=true|false]           output only mode
+      --port int                      server port (default 8080)
+  -p, --provider string               search provider (default "brave")
+  -s, --server[=true|false]           launch web server
+  -t, --tag string                    search tag
+  -v, --verbose[=true|false]          verbose mode
+      --version[=true|false]          display version
 ```
 
 ## Install
@@ -60,23 +60,13 @@ Search for dragonflies on google.
 s -p google dragonflies
 ```
 
-Open Context.dev's plain-text search results in your browser.
-
-```zsh
-s -p contextdev "Go HTTP clients"
-```
-
-This sends the query to Context.dev. The browser shortcut is for interactive
-trials without an API key, not automated or production use. Add `-o` to print
-the URL without opening it.
-
-Search for a wifi router on amazon
+Search for a wifi router on amazon.
 
 ```zsh
 s -p amazon wifi router
 ```
 
-Search for rhinos on wikipedia
+Search for rhinos on wikipedia.
 
 ```zsh
 s -p wikipedia rhinos
@@ -323,21 +313,21 @@ Custom providers require a few things:
 - dribbble
 - duckduckgo
 - dumpert
+- ebay
 - ecosia
-- engadget
 - explainshell
 - facebook
 - flake8rules
 - flathub
 - flickr
 - flipkart
-- foursquare
 - freebsdman
 - freshports
 - gibiru
 - giphy
 - gist
 - github
+- gitlab
 - gmail
 - go
 - godoc
@@ -346,6 +336,7 @@ Custom providers require a few things:
 - googledocs
 - googlemaps
 - hackernews
+- huggingface
 - idealo
 - ietf
 - ifttt
@@ -390,6 +381,7 @@ Custom providers require a few things:
 - soundcloud
 - spotify
 - stackoverflow
+- startpage
 - steam
 - taobao
 - thepiratebay
@@ -397,7 +389,7 @@ Custom providers require a few things:
 - twitchtv
 - twitter
 - ultimateguitar
-- unity3d
+- unity
 - unsplash
 - vimeo
 - wikipedia
@@ -431,8 +423,8 @@ s is released under the MIT license.
 [License-Image]: https://img.shields.io/npm/l/express.svg
 [Build-Status-URL]: https://github.com/zquestz/s/actions/workflows/ci.yml
 [Build-Status-Image]: https://github.com/zquestz/s/actions/workflows/ci.yml/badge.svg
-[Release-URL]: https://github.com/zquestz/s/releases/tag/v0.8.1
-[Release-Image]: https://img.shields.io/badge/release-v0.8.1-1eb0fc.svg
+[Release-URL]: https://github.com/zquestz/s/releases/tag/v0.8.2
+[Release-Image]: https://img.shields.io/badge/release-v0.8.2-1eb0fc.svg
 [Snap-Build-URL]: https://github.com/zquestz/s/actions/workflows/test-snap-builds.yml
 [Snap-Build-Image]: https://github.com/zquestz/s/actions/workflows/test-snap-builds.yml/badge.svg
 [Snap-Image]: https://snapcraft.io/s-search/badge.svg

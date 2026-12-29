@@ -1,4 +1,4 @@
-package github
+package bigbasket
 
 import (
 	"fmt"

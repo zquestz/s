@@ -21,5 +21,5 @@ func (p *Provider) BuildURI(q string, _ string) string {
 
 // Tags returns the tags relevant to this provider.
 func (p *Provider) Tags(_ string) []string {
-	return []string{"go"}
+	return []string{}
 }

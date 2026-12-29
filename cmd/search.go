@@ -15,7 +15,7 @@ import (
 
 const (
 	appName         = "s"
-	version         = "0.8.1"
+	version         = "0.8.2"
 	defaultPort     = 8080
 	defaultProvider = "brave"
 )

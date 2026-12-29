@@ -1,4 +1,4 @@
-package unity3d
+package huggingface
 
 import (
 	"fmt"
@@ -8,15 +8,15 @@ import (
 )
 
 func init() {
-	providers.AddProvider("unity3d", &Provider{})
+	providers.AddProvider("huggingface", &Provider{})
 }
 
 // Provider merely implements the Provider interface.
 type Provider struct{}
 
-// BuildURI generates a search URL for Unity3D.
+// BuildURI generates a search URL for Hugging Face.
 func (p *Provider) BuildURI(q string, _ string) string {
-	return fmt.Sprintf("https://unity3d.com/search?gq=%s", url.QueryEscape(q))
+	return fmt.Sprintf("https://huggingface.co/models?search=%s", url.QueryEscape(q))
 }
 
 // Tags returns the tags relevant to this provider.

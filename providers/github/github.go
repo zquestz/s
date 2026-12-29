@@ -16,7 +16,7 @@ type Provider struct{}
 
 // BuildURI generates a search URL for GitHub.
 func (p *Provider) BuildURI(q string, _ string) string {
-	return fmt.Sprintf("https://github.com/search?utf8=✓&q=%s", url.QueryEscape(q))
+	return fmt.Sprintf("https://github.com/search?q=%s", url.QueryEscape(q))
 }
 
 // Tags returns the tags relevant to this provider.

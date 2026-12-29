@@ -16,7 +16,7 @@ type Provider struct{}
 
 // BuildURI generates a search URL for Giphy.
 func (p *Provider) BuildURI(q string, _ string) string {
-	return fmt.Sprintf("https://giphy.com/search/%s", url.QueryEscape(q))
+	return fmt.Sprintf("https://giphy.com/search/%s", url.PathEscape(q))
 }
 
 // Tags returns the tags relevant to this provider.

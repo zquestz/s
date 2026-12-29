@@ -1,25 +1,29 @@
-package engadget
+package unity
 
 import (
 	"fmt"
 	"net/url"
+	"strings"
 
 	"github.com/zquestz/s/providers"
 )
 
 func init() {
-	providers.AddProvider("engadget", &Provider{})
+	providers.AddProvider("unity", &Provider{})
 }
 
 // Provider merely implements the Provider interface.
 type Provider struct{}
 
-// BuildURI generates a search URL for engadget.
+// BuildURI generates a search URL for Unity.
 func (p *Provider) BuildURI(q string, _ string) string {
-	return fmt.Sprintf("https://search.engadget.com/search?p=%s", url.QueryEscape(q))
+	return fmt.Sprintf(
+		"https://unity.com/search#q=%s",
+		strings.Replace(url.QueryEscape(q), "+", "%20", -1),
+	)
 }
 
 // Tags returns the tags relevant to this provider.
 func (p *Provider) Tags(_ string) []string {
-	return []string{"tech-news"}
+	return []string{}
 }
