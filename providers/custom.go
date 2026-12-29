@@ -18,7 +18,13 @@ type CustomProvider struct {
 
 // BuildURI builds the URI for custom providers.
 func (c *CustomProvider) BuildURI(q string, _ string) string {
-	return fmt.Sprintf(c.URL, url.QueryEscape(q))
+	return c.expandURL(url.QueryEscape(q))
+}
+
+// expandURL replaces the %s tokens in the URL with q. Percent-encoded
+// characters like %20 are kept, and %% is still accepted for a single %.
+func (c *CustomProvider) expandURL(q string) string {
+	return strings.NewReplacer("%%", "%", "%s", q).Replace(c.URL)
 }
 
 // Tags returns the tags relevant to this provider.
@@ -41,7 +47,7 @@ func (c *CustomProvider) Valid() error {
 
 	// Substitute %s before parsing since url.Parse()
 	// fails if the path contains %s.
-	u, err := url.Parse(fmt.Sprintf(c.URL, "search_term"))
+	u, err := url.Parse(c.expandURL("search_term"))
 	if err != nil {
 		return err
 	}
