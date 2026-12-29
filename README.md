@@ -366,7 +366,6 @@ Custom providers require a few things:
 - php
 - pinterest
 - postgresql
-- priceinfo
 - protondb
 - pydoc
 - pypi
